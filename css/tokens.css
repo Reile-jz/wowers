@@ -1,35 +1,78 @@
 /* ==========================================================================
    ALFRED FAISAL DIZON III · RESUME
-   Themed after Winter Tape Club — paper, ice, ink, analog film grain.
+   Theme: BACKROOMS DREAMCORE — mono-yellow wallpaper, damp carpet, fluorescent
+   hum, camcorder grain. Dreamy and nostalgic (Ditto-era), but liminal.
    -------------------------------------------------------------------------- */
 
 :root {
-  /* palette */
-  --paper:        #f5f2ec;
-  --paper-warm:   #efe9df;
-  --paper-deep:   #e4ddd1;
-  --ice:          #e2ebf1;
-  --ice-deep:     #cfdde7;
-  --sky:          #acc6d8;
-  --lavender:     #c9c3d6;
-  --silver:       #9aa5ad;
-  --ink:          #1b222a;
-  --ink-soft:     #3c4750;
-  --ink-mute:     #5d6972;
-  --navy:         #131c26;
-  --navy-soft:    #1e2a36;
+  /* ── palette ── */
+  /* the walls — mono-yellow wallpaper, lit by old fluorescent tubes */
+  --wall:        #d9caa4;
+  --wall-2:      #cfbe96;
+  --wall-3:      #c2b088;
+  --panel:       #e3d8bb;   /* a sheet of paper pinned to the wall */
+  --panel-2:     #d8cbab;
 
-  --line:         rgba(27, 34, 42, 0.14);
-  --line-strong:  rgba(27, 34, 42, 0.28);
-  --line-light:   rgba(245, 242, 236, 0.18);
+  /* the floor — damp patterned carpet */
+  --carpet:      #4a4033;
+  --carpet-2:    #3b3326;
+  --carpet-3:    #2f281d;
+
+  /* the dark rooms */
+  --void:        #15120c;
+  --void-2:      #0c0a06;
+
+  /* type */
+  --cream:       #eddfc0;
+  --ink:         #241d14;
+  --ink-soft:    #3f3629;
+  --ink-mute:    #544938;
+
+  /* rules */
+  --line:        rgba(36, 29, 20, 0.18);
+  --line-strong: rgba(36, 29, 20, 0.34);
+  --line-light:  rgba(237, 223, 192, 0.16);
+  --line-glow:   rgba(237, 223, 192, 0.30);
+
+  /* the only saturated colour in the building: exit signs */
+  --accent:      #b0432c;
+  --accent-deep: #8c3120;
+
+  /* light */
+  --glow:        #f7eecb;
+  --glow-soft:   rgba(247, 238, 203, 0.35);
+
+  /* textures */
+  --wallpaper: repeating-linear-gradient(
+    90deg,
+    transparent 0 26px,
+    rgba(36, 29, 20, 0.055) 26px 27px,
+    transparent 27px 31px
+  );
+  --carpet-tex: repeating-linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.055) 0 2px,
+    transparent 2px 5px
+  );
 
   /* semantic aliases kept for legacy selectors */
-  --color-bg: var(--paper);
+  --paper: var(--wall);
+  --paper-warm: var(--wall-2);
+  --paper-deep: var(--wall-3);
+  --ice: var(--wall);
+  --ice-deep: var(--wall-3);
+  --sky: #9a8a63;
+  --lavender: #8d7f63;
+  --silver: #7d7156;
+  --navy: var(--void);
+  --navy-soft: var(--carpet-3);
+
+  --color-bg: var(--wall);
   --color-text: var(--ink);
   --color-text-muted: var(--ink-mute);
   --color-border: var(--line);
-  --color-accent: #b4443c;
-  --color-accent-glow: rgba(180, 68, 60, 0.16);
+  --color-accent: var(--accent);
+  --color-accent-glow: rgba(176, 67, 44, 0.18);
 
   /* type */
   --serif: "Cormorant Garamond", "Iowan Old Style", "Times New Roman", serif;
@@ -46,9 +89,9 @@
   --section-y: clamp(5rem, 11vw, 10rem);
 
   /* depth */
-  --shadow-sm: 0 1px 2px rgba(27, 34, 42, 0.06), 0 6px 18px -8px rgba(27, 34, 42, 0.22);
-  --shadow-md: 0 2px 4px rgba(27, 34, 42, 0.06), 0 18px 40px -18px rgba(27, 34, 42, 0.30);
-  --shadow-lg: 0 4px 10px rgba(27, 34, 42, 0.07), 0 40px 70px -30px rgba(27, 34, 42, 0.42);
+  --shadow-sm: 0 1px 2px rgba(20, 16, 10, 0.14), 0 6px 18px -8px rgba(20, 16, 10, 0.38);
+  --shadow-md: 0 2px 4px rgba(20, 16, 10, 0.16), 0 18px 40px -18px rgba(20, 16, 10, 0.48);
+  --shadow-lg: 0 4px 10px rgba(20, 16, 10, 0.2), 0 40px 70px -30px rgba(20, 16, 10, 0.6);
 
   /* motion */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
