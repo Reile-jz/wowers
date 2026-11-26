@@ -1,40 +1,59 @@
+/* ==========================================================================
+   ALFRED FAISAL DIZON III · RESUME
+   Themed after Winter Tape Club — paper, ice, ink, analog film grain.
+   -------------------------------------------------------------------------- */
+
 :root {
-  --color-bg: #060608;
-  --color-bg-2: #0a0a10;
-  --color-surface: rgba(14, 16, 24, 0.65);
-  --color-surface-2: rgba(14, 16, 24, 0.35);
-  --color-text: #eeeef4;
-  --color-text-muted: rgba(200, 200, 225, 0.5);
-  --color-text-dim: rgba(200, 200, 225, 0.18);
-  --color-border: rgba(255, 255, 255, 0.07);
-  --color-border-strong: rgba(255, 255, 255, 0.15);
-  --color-border-glass: rgba(255, 255, 255, 0.13);
-  --color-accent: #6a8cff;
-  --color-accent-glow: rgba(106, 140, 255, 0.15);
-  --color-chrome-1: #ffffff;
-  --color-chrome-2: #c0c0cc;
-  --color-chrome-3: #686880;
-  --color-chrome-surface: rgba(255, 255, 255, 0.03);
-  --color-grid: rgba(180, 190, 230, 0.07);
-  --color-grid-bright: rgba(200, 210, 250, 0.15);
-  --color-star: rgba(200, 210, 255, 0.25);
-  --font-display: 'Orbitron', 'Rajdhani', sans-serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.75rem;
-  --space-xl: 2.75rem;
-  --space-2xl: 4.5rem;
-  --space-3xl: 6.5rem;
-  --radius-sm: 4px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+  /* palette */
+  --paper:        #f5f2ec;
+  --paper-warm:   #efe9df;
+  --paper-deep:   #e4ddd1;
+  --ice:          #e2ebf1;
+  --ice-deep:     #cfdde7;
+  --sky:          #acc6d8;
+  --lavender:     #c9c3d6;
+  --silver:       #9aa5ad;
+  --ink:          #1b222a;
+  --ink-soft:     #3c4750;
+  --ink-mute:     #5d6972;
+  --navy:         #131c26;
+  --navy-soft:    #1e2a36;
+
+  --line:         rgba(27, 34, 42, 0.14);
+  --line-strong:  rgba(27, 34, 42, 0.28);
+  --line-light:   rgba(245, 242, 236, 0.18);
+
+  /* semantic aliases kept for legacy selectors */
+  --color-bg: var(--paper);
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-mute);
+  --color-border: var(--line);
+  --color-accent: #b4443c;
+  --color-accent-glow: rgba(180, 68, 60, 0.16);
+
+  /* type */
+  --serif: "Cormorant Garamond", "Iowan Old Style", "Times New Roman", serif;
+  --sans:  "DM Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --hand:  "Nothing You Could Do", "Segoe Script", cursive;
+  --mono:  ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+  --font-display: var(--serif);
+  --font-body: var(--sans);
+  --font-mono: var(--mono);
+
+  /* rhythm */
+  --wrap: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-y: clamp(5rem, 11vw, 10rem);
+
+  /* depth */
+  --shadow-sm: 0 1px 2px rgba(27, 34, 42, 0.06), 0 6px 18px -8px rgba(27, 34, 42, 0.22);
+  --shadow-md: 0 2px 4px rgba(27, 34, 42, 0.06), 0 18px 40px -18px rgba(27, 34, 42, 0.30);
+  --shadow-lg: 0 4px 10px rgba(27, 34, 42, 0.07), 0 40px 70px -30px rgba(27, 34, 42, 0.42);
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 250ms;
-  --duration-normal: 500ms;
-  --duration-slow: 800ms;
-  --duration-float: 8s;
+  --duration-normal: 450ms;
+  --duration-slow: 700ms;
 }

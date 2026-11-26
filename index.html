@@ -3,358 +3,515 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio — Juan Dela Cruz">
-  <title>Alfred Faisal Dizon III · portfolio</title>
+  <meta name="description" content="Alfred Faisal Dizon III — first-year BSIT student at Quezon City University. AI automation, AI/ML, cybersecurity, cloud systems, and web development.">
+  <meta name="theme-color" content="#f5f2ec">
+  <title>Alfred Faisal Dizon III · Resume</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23060608' stroke='%236a8cff' stroke-width='1.5'/%3E%3Ctext x='16' y='22' font-family='Orbitron' font-size='15' font-weight='700' fill='%23eeeff5' text-anchor='middle'%3EJD%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f5f2ec' stroke='%235d6972' stroke-width='1.2'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='14' font-weight='400' fill='%231b222a' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 
-  <a href="#hero" class="skip-link">Skip to content</a>
+  <a class="skip-link" href="#about">Skip to content</a>
 
-  <canvas id="grid-canvas"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
 
-  <!-- === FLOATING TECH ICONS === -->
-  <div class="floating-icons">
-    <div class="floating-icon floating-icon--1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
-    <div class="floating-icon floating-icon--2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-    <div class="floating-icon floating-icon--3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 14 17 24 7"/><circle cx="4" cy="7" r="3"/><circle cx="14" cy="17" r="3"/><circle cx="24" cy="7" r="3"/></svg></div>
-    <div class="floating-icon floating-icon--4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
-    <div class="floating-icon floating-icon--5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
-    <div class="floating-icon floating-icon--6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
-    <div class="floating-icon floating-icon--7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-    <div class="floating-icon floating-icon--8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-  </div>
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__mark" aria-label="AD — back to top">
+        <span class="nav__mark-dot" aria-hidden="true"></span>
+        <span class="nav__mark-text">AD</span>
+      </a>
 
-  <div class="content">
-    <nav class="nav" id="nav" role="navigation" aria-label="Main">
-      <div class="nav__inner">
-        <span class="nav__logo">JD</span>
-        <div class="nav__links">
-          <a href="#about" class="nav__link">About</a>
-          <a href="#experience" class="nav__link">Experience</a>
-          <a href="#projects" class="nav__link">Work</a>
-          <a href="#skills" class="nav__link">Stack</a>
-          <a href="#contact" class="nav__link">Reach</a>
+      <button class="nav__toggle" id="nav-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav__toggle-bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav__menu" id="nav-menu" aria-label="Sections">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#experience">Experience</a></li>
+          <li><a class="nav__link" href="#projects">Work</a></li>
+          <li><a class="nav__link" href="#skills">Stack</a></li>
+          <li><a class="nav__link" href="#contact">Reach</a></li>
+        </ul>
+      </nav>
+
+      <p class="nav__status" aria-live="polite">
+        <span class="nav__status-label">LOCAL</span>
+        <span class="nav__status-dot" aria-hidden="true"></span>
+        <span class="nav__status-value" id="tape-counter">00:00:00</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <div class="hero__veil"></div>
+      </div>
+
+      <div class="hero__viewfinder" aria-hidden="true">
+        <span class="vf__corner vf__corner--tl"></span>
+        <span class="vf__corner vf__corner--tr"></span>
+        <span class="vf__corner vf__corner--bl"></span>
+        <span class="vf__corner vf__corner--br"></span>
+        <span class="vf__centre vf__centre--h"></span>
+        <span class="vf__centre vf__centre--v"></span>
+
+        <div class="vf__hud vf__hud--tl">
+          <span class="rec"><span class="rec__dot"></span>REC</span>
+        </div>
+        <div class="vf__hud vf__hud--tr">
+          <span class="tape-label">RESUME · 2026</span>
+        </div>
+        <div class="vf__hud vf__hud--bl">
+          <span class="timestamp" id="hero-timestamp">00:00:00</span>
+        </div>
+        <div class="vf__hud vf__hud--br">
+          <span class="battery"><span class="battery__level"></span></span>
         </div>
       </div>
-    </nav>
 
-    <main>
-      <!-- ═══ HERO ═══ -->
-      <section id="hero" class="section section--hero">
-        <div class="hero__robot" aria-hidden="true">
-          <svg width="130" height="195" viewBox="0 0 130 195">
-            <defs>
-              <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="25%" stop-color="#f0f2f8"/>
-                <stop offset="100%" stop-color="#b8bccf"/>
-              </linearGradient>
-              <linearGradient id="rgh" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"/>
-                <stop offset="40%" stop-color="#ffffff" stop-opacity="0.05"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-              </linearGradient>
-              <filter id="rshadow" x="-50%" y="-50%" width="200%" height="200%">
-                <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.5"/>
-              </filter>
-            </defs>
-            <ellipse cx="65" cy="188" rx="38" ry="5" fill="rgba(0,0,0,0.35)" filter="url(#rshadow)"/>
-            <g>
-              <line x1="65" y1="6" x2="65" y2="32" stroke="rgba(200,210,255,0.15)" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="65" cy="4" r="9" fill="rgba(106,140,255,0.06)"/>
-              <circle cx="65" cy="4" r="3.5" fill="#6a8cff" opacity="0.6"/>
-              <circle cx="65" cy="4" r="1.5" fill="#fff" opacity="0.5"/>
-              <rect x="50" y="58" width="30" height="14" rx="4" fill="url(#rg)"/>
-              <rect x="50" y="58" width="30" height="14" rx="4" fill="url(#rgh)" opacity="0.3"/>
-              <rect x="14" y="18" width="102" height="60" rx="20" fill="rgba(0,0,0,0.1)"/>
-              <rect x="14" y="14" width="102" height="60" rx="20" fill="url(#rg)"/>
-              <rect x="14" y="14" width="102" height="60" rx="20" fill="url(#rgh)" opacity="0.35"/>
-              <rect x="14" y="14" width="102" height="60" rx="20" stroke="rgba(255,255,255,0.08)" stroke-width="0.5" fill="none"/>
-              <rect x="27" y="28" width="76" height="34" rx="9" fill="#040408" transform="translate(0,1)"/>
-              <rect x="27" y="28" width="76" height="34" rx="9" fill="#07070e"/>
-              <rect x="27" y="28" width="76" height="34" rx="9" stroke="rgba(106,140,255,0.08)" stroke-width="0.5" fill="none"/>
-              <line x1="30" y1="36" x2="100" y2="36" stroke="rgba(106,140,255,0.04)" stroke-width="0.5"/>
-              <line x1="30" y1="42" x2="100" y2="42" stroke="rgba(106,140,255,0.03)" stroke-width="0.5"/>
-              <line x1="30" y1="48" x2="100" y2="48" stroke="rgba(106,140,255,0.03)" stroke-width="0.5"/>
-              <line x1="30" y1="54" x2="100" y2="54" stroke="rgba(106,140,255,0.04)" stroke-width="0.5"/>
-              <circle cx="46" cy="47" r="5.5" fill="#6a8cff" opacity="0.75"/>
-              <circle cx="46" cy="47" r="5.5" fill="url(#rgh)" opacity="0.15"/>
-              <circle cx="46" cy="47" r="2" fill="#fff" opacity="0.5"/>
-              <circle cx="84" cy="47" r="5.5" fill="#6a8cff" opacity="0.75"/>
-              <circle cx="84" cy="47" r="5.5" fill="url(#rgh)" opacity="0.15"/>
-              <circle cx="84" cy="47" r="2" fill="#fff" opacity="0.5"/>
-              <line x1="36" y1="55" x2="48" y2="55" stroke="rgba(106,140,255,0.15)" stroke-width="1" stroke-linecap="round"/>
-              <rect x="88" y="53" width="10" height="3" rx="1" fill="rgba(106,140,255,0.1)"/>
-              <rect x="28" y="80" width="74" height="56" rx="14" fill="rgba(0,0,0,0.08)" transform="translate(2,2)"/>
-              <rect x="28" y="78" width="74" height="56" rx="14" fill="url(#rg)"/>
-              <rect x="28" y="78" width="74" height="56" rx="14" fill="url(#rgh)" opacity="0.25"/>
-              <line x1="38" y1="112" x2="92" y2="112" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
-              <circle cx="65" cy="93" r="4" fill="#6a8cff" opacity="0.2"/>
-              <circle cx="65" cy="93" r="2.5" fill="#6a8cff" opacity="0.35"/>
-              <rect x="6" y="82" width="14" height="32" rx="7" fill="url(#rg)" opacity="0.85"/>
-              <rect x="6" y="82" width="14" height="32" rx="7" fill="url(#rgh)" opacity="0.15"/>
-              <circle cx="13" cy="114" r="6" fill="url(#rg)" opacity="0.8"/>
-              <rect x="110" y="82" width="14" height="32" rx="7" fill="url(#rg)" opacity="0.85"/>
-              <rect x="110" y="82" width="14" height="32" rx="7" fill="url(#rgh)" opacity="0.15"/>
-              <circle cx="117" cy="114" r="6" fill="url(#rg)" opacity="0.8"/>
-              <rect x="40" y="138" width="18" height="16" rx="6" fill="url(#rg)" opacity="0.8"/>
-              <rect x="72" y="138" width="18" height="16" rx="6" fill="url(#rg)" opacity="0.8"/>
-              <rect x="34" y="156" width="28" height="10" rx="5" fill="url(#rg)" opacity="0.75"/>
-              <rect x="68" y="156" width="28" height="10" rx="5" fill="url(#rg)" opacity="0.75"/>
-            </g>
-          </svg>
+      <div class="hero__content">
+        <p class="hero__kicker">
+          <span class="hero__kicker-line" aria-hidden="true"></span>
+          First-year BSIT · QCU Main
+        </p>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__title-line">Alfred Faisal</span>
+          <span class="hero__title-line hero__title-line--offset">Dizon III</span>
+        </h1>
+
+        <p class="hero__lede">
+          Aiming for AI automation, machine learning,
+          <em>cybersecurity &amp; cloud systems.</em>
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn" href="#projects">
+            <span>View work</span>
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <p class="hero__meta">
+            <span>Quezon City, Metro Manila</span>
+          </p>
         </div>
-        <div class="hero__inner">
-          <div class="pixel-bubble">
-            <span class="pixel-bubble__text">Hello, Brochacho!</span>
-            <span class="pixel-bubble__dot"></span>
+      </div>
+
+      <div class="hero__notes" aria-hidden="true">
+        <span class="hand hero__note hero__note--1">still learning, still shipping</span>
+        <span class="hand hero__note hero__note--2">automate the boring parts</span>
+        <span class="hand hero__note hero__note--3">rewind →</span>
+      </div>
+
+      <a class="hero__scroll" href="#about" aria-label="Scroll to about">
+        <span class="hero__scroll-text">scroll</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-index">a little context</p>
+          <h2 class="section-title" id="about-title">About <em>me</em></h2>
+          <p class="section-lede">
+            A first-year student from Quezon City, mostly curious about how far
+            automation and AI can be pushed before they break.
+          </p>
+        </header>
+
+        <div class="about__body">
+          <div class="about__prose">
+            <p>
+              I'm a first-year <strong>BSIT student at Quezon City University (Main Branch)</strong>,
+              currently aiming for <strong>AI automation, AI/ML, cybersecurity and cloud systems</strong>.
+              My second priority is <strong>web development and data structures</strong> — the
+              foundation I keep coming back to.
+            </p>
+            <p>
+              Most of what I know comes from hands-on tinkering: configuring autonomous agents,
+              running local LLM proxies, and keeping a persistent memory tree of everything I
+              learn. Outside of code, I'm usually testing self-hosted AI and writing small
+              Python scripts to make repetitive work disappear.
+            </p>
           </div>
-          <h1 class="chrome-text">Alfred Faisal Dizon</h1>
-          <p class="chrome-sub"><span>[</span> Incoming BSIT Student <span>]</span></p>
-          <p class="hero__tagline">Im an incoming BSIT Student in QCU Main.</p>
-          <div class="hero__actions">
-            <a href="#projects" class="btn btn--primary">View work</a>
-            <a href="#contact" class="btn btn--ghost">Contact</a>
-          </div>
+
+          <aside class="about__card" aria-label="Current focus">
+            <span class="tape-strip" aria-hidden="true"></span>
+            <p class="about__card-label">Currently</p>
+            <dl class="specs">
+              <div><dt>Studying</dt><dd>BSIT, QCU Main</dd></div>
+              <div><dt>Primary</dt><dd>AI · Automation · Cloud</dd></div>
+              <div><dt>Secondary</dt><dd>Web · Data Structures</dd></div>
+              <div><dt>Based in</dt><dd>Quezon City</dd></div>
+            </dl>
+            <p class="hand about__card-note">open to learning anything twice</p>
+          </aside>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <div class="glass-divider"></div>
+    <!-- ═══════════════ EXPERIENCE ═══════════════ -->
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-index">what i've been doing</p>
+          <h2 class="section-title" id="experience-title">Experience &amp; <em>Education</em></h2>
+          <p class="section-lede">
+            Independent projects, a process role, and the schools that got me here.
+          </p>
+        </header>
 
-      <!-- ═══ ABOUT (01) ═══ -->
-      <section id="about" class="section section--glass" data-reveal>
-        <div class="section__inner">
-          <div class="glass-card">
-            <div class="about-card">
-              <div class="about-card__content">
-                <div class="glass-card__header">
-                  <span class="glass-card__number">01</span>
-                  <h2 class="glass-card__title">About</h2>
-                </div>
-                <div class="prose">
-                  <p>I'm a Information Technology Student at the <strong>Quezon City University</strong>. My goal for the future is to focus mainly on Cybersecurity, Automation, Artificial Intelligence, and Cloud Systems :D.</p>
-                  <p>Outside of code, I'm usually exploring on self hosted AI's and exploring on making best use of it, Studying Python as i hope to create automation scripts.</p>
-                </div>
-              </div>
-              <div class="about-card__image">
-                <svg viewBox="0 0 220 220" fill="none">
-                  <defs>
-                    <linearGradient id="pp-bg" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#12141a"/>
-                      <stop offset="100%" stop-color="#08080c"/>
-                    </linearGradient>
-                    <linearGradient id="pp-border" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="rgba(106,140,255,0.5)"/>
-                      <stop offset="50%" stop-color="rgba(106,140,255,0.15)"/>
-                      <stop offset="100%" stop-color="rgba(255,255,255,0.08)"/>
-                    </linearGradient>
-                  </defs>
-                  <circle cx="110" cy="110" r="100" fill="url(#pp-bg)" stroke="url(#pp-border)" stroke-width="1.5"/>
-                  <circle cx="110" cy="110" r="100" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
-                  <line x1="10" y1="110" x2="210" y2="110" stroke="rgba(106,140,255,0.06)" stroke-width="0.5" stroke-dasharray="3 4"/>
-                  <line x1="110" y1="10" x2="110" y2="210" stroke="rgba(106,140,255,0.06)" stroke-width="0.5" stroke-dasharray="3 4"/>
-                  <circle cx="110" cy="110" r="48" fill="rgba(255,255,255,0.015)" stroke="rgba(106,140,255,0.12)" stroke-width="0.5"/>
-                  <text x="110" y="118" font-family="Orbitron" font-size="58" font-weight="700" fill="rgba(238,238,244,0.15)" text-anchor="middle" letter-spacing="0.08">JD</text>
-                  <circle cx="110" cy="110" r="4" fill="rgba(106,140,255,0.2)"/>
-                  <circle cx="110" cy="110" r="1.5" fill="rgba(106,140,255,0.35)"/>
-                </svg>
-              </div>
+        <ol class="timeline" role="list">
+          <li class="timeline__item">
+            <div class="timeline__head">
+              <h3 class="timeline__title">Independent AI Automation &amp; Video Pipeline Developer</h3>
+              <span class="timeline__date">2026</span>
             </div>
-          </div>
-        </div>
-      </section>
+            <p class="timeline__org">Independent Project</p>
+            <ul class="timeline__list">
+              <li>Configured OpenCode for autonomous multi-step execution using custom Model Context Protocol (MCP) servers, modular skills, Obsidian memory, and Graphify persistent context.</li>
+              <li>Engineered programmatic video generation workflows combining Remotion (React), Three.js, and local AI gateway proxies (OmniRoute, FreeLLMAPI), resolving API and port routing issues.</li>
+            </ul>
+          </li>
 
-      <div class="glass-divider"></div>
+          <li class="timeline__item">
+            <div class="timeline__head">
+              <h3 class="timeline__title">Full-Stack Web Developer</h3>
+              <span class="timeline__date">2026 — Present</span>
+            </div>
+            <p class="timeline__org">Canteen Ordering System &amp; Web Apps · In development</p>
+            <ul class="timeline__list">
+              <li>Developing a group full-stack university canteen ordering system using HTML, CSS, PHP and MySQL, with a static storefront prototype deployed on Vercel.</li>
+              <li>Built and deployed Winter Tape Club, an analog-inspired digital memory archive, and a footwear e-commerce storefront with planned backend integration.</li>
+            </ul>
+          </li>
 
-      <!-- ═══ EXPERIENCE (02) ═══ -->
-      <section id="experience" class="section section--glass" data-reveal>
-        <div class="section__inner">
-          <div class="glass-card">
-            <div class="glass-card__header">
-              <span class="glass-card__number">02</span>
-              <h2 class="glass-card__title">Experience</h2>
+          <li class="timeline__item">
+            <div class="timeline__head">
+              <h3 class="timeline__title">Process QA &amp; Data Documentation</h3>
+              <span class="timeline__date">2025 — 2026</span>
             </div>
-            <p class="glass-card__lede">Education, work, and events.</p>
-            <div class="timeline">
-              <div class="timeline__item">
-                <div class="timeline__item__head">
-                  <span class="timeline__item__date">2024</span>
-                  <h3 class="timeline__item__title">1st Year SHS</h3>
-                </div>
-                <p class="timeline__item__org">Vercel</p>
-                <p class="timeline__item__desc">Wala.</p>
-              </div>
-              <div class="timeline__item">
-                <div class="timeline__item__head">
-                  <span class="timeline__item__date">2025</span>
-                  <h3 class="timeline__item__title">Rsearch Tech Leader</h3>
-                </div>
-                <p class="timeline__item__org">STI</p>
-                <p class="timeline__item__desc">Researched Reverse Automated water bottle vending machine that exchanges bottle for water. </p>
-              </div>
-            </div>
+            <p class="timeline__org">VIQ Solutions &amp; Academic Research</p>
+            <ul class="timeline__list">
+              <li>Evaluated complex media and enforced strict formatting guidelines (Style GE), building strong SOP creation and process adherence.</li>
+              <li>Structured and validated complex datasets into spreadsheets with zero tolerance for misformatted entries.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="edu">
+          <h3 class="edu__heading">Education</h3>
+          <div class="edu__grid">
+            <article class="edu__item">
+              <p class="edu__date">2026 — Present</p>
+              <h4 class="edu__school">Quezon City University</h4>
+              <p class="edu__detail">Main Branch · BS Information Technology (BSIT)</p>
+            </article>
+            <article class="edu__item">
+              <p class="edu__date">2024 — 2026</p>
+              <h4 class="edu__school">STI College Novaliches</h4>
+              <p class="edu__detail">Senior High School · STEM</p>
+              <p class="edu__award">Award · Best ILS Expo Product</p>
+            </article>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <div class="glass-divider"></div>
+    <!-- ═══════════════ PROJECTS ═══════════════ -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-index">the collection</p>
+          <h2 class="section-title" id="projects-title">Selected <em>work</em></h2>
+          <p class="section-lede">
+            Four things I've built — two shipped as frontends, two still on the bench.
+          </p>
+        </header>
 
-      <!-- ═══ PROJECTS (03) ═══ -->
-      <section id="projects" class="section section--glass" data-reveal>
-        <div class="section__inner">
-          <div class="glass-card">
-            <div class="glass-card__header">
-              <span class="glass-card__number">03</span>
-              <h2 class="glass-card__title">Projects</h2>
-            </div>
-            <p class="glass-card__lede">Things I've built — from quick experiments to longer efforts.</p>
-            <div class="project-grid">
-              <article class="project-card">
-                <div class="project-card__media">
-                  <svg viewBox="0 0 260 60" fill="none">
-                    <rect x="10" y="8" width="240" height="1" rx="0.5" stroke="rgba(106,140,255,0.08)" stroke-width="0.5"/>
-                    <rect x="10" y="10" width="60" height="10" rx="3" fill="rgba(106,140,255,0.12)"/>
-                    <rect x="80" y="10" width="90" height="10" rx="3" fill="rgba(106,140,255,0.08)"/>
-                    <rect x="10" y="24" width="110" height="10" rx="3" fill="rgba(106,140,255,0.15)"/>
-                    <rect x="130" y="24" width="70" height="10" rx="3" fill="rgba(106,140,255,0.06)"/>
-                    <rect x="10" y="38" width="40" height="10" rx="3" fill="rgba(106,140,255,0.10)"/>
-                    <rect x="60" y="38" width="140" height="10" rx="3" fill="rgba(106,140,255,0.14)"/>
-                    <circle cx="3" cy="15" r="2" fill="rgba(106,140,255,0.08)"/>
-                    <circle cx="3" cy="29" r="2" fill="rgba(106,140,255,0.08)"/>
-                    <circle cx="3" cy="43" r="2" fill="rgba(106,140,255,0.08)"/>
-                  </svg>
-                </div>
-                <div class="project-card__top">
-                  <h3 class="project-card__title">Coming  Soon?</h3>
-                  <div class="project-card__links">
-                    <a href="#" class="project-card__link" aria-label="Source code"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-                  </div>
-                </div>
-                <p class="project-card__desc">Soon :D.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Soonnnnn</span>
-                </div>
-              </article>
-              <article class="project-card">
-                <div class="project-card__media">
-                  <svg viewBox="0 0 260 60" fill="none">
-                    <rect x="80" y="6" width="100" height="20" rx="4" stroke="rgba(106,140,255,0.15)" stroke-width="1" fill="rgba(106,140,255,0.03)"/>
-                    <path d="M100 16V12a10 10 0 0 1 20 0v4" stroke="rgba(106,140,255,0.2)" stroke-width="1.2" stroke-linecap="round"/>
-                    <circle cx="130" cy="16" r="4" fill="rgba(106,140,255,0.12)"/>
-                    <circle cx="130" cy="16" r="1.5" fill="rgba(106,140,255,0.2)"/>
-                    <line x1="80" y1="26" x2="80" y2="32" stroke="rgba(106,140,255,0.08)" stroke-width="0.5"/>
-                    <line x1="180" y1="26" x2="180" y2="32" stroke="rgba(106,140,255,0.08)" stroke-width="0.5"/>
-                    <line x1="90" y1="38" x2="90" y2="52" stroke="rgba(106,140,255,0.06)" stroke-width="0.5"/>
-                    <line x1="130" y1="38" x2="130" y2="52" stroke="rgba(106,140,255,0.06)" stroke-width="0.5"/>
-                    <line x1="170" y1="38" x2="170" y2="52" stroke="rgba(106,140,255,0.06)" stroke-width="0.5"/>
-                    <rect x="85" y="38" width="10" height="14" rx="2" fill="rgba(106,140,255,0.08)"/>
-                    <rect x="125" y="42" width="10" height="10" rx="2" fill="rgba(106,140,255,0.12)"/>
-                    <rect x="165" y="40" width="10" height="12" rx="2" fill="rgba(106,140,255,0.06)"/>
-                  </svg>
-                </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="glass-divider"></div>
-
-      <!-- ═══ SKILLS (04) ═══ -->
-      <section id="skills" class="section section--glass" data-reveal>
-        <div class="section__inner">
-          <div class="glass-card">
-            <div class="glass-card__header">
-              <span class="glass-card__number">04</span>
-              <h2 class="glass-card__title">Stack</h2>
-            </div>
-            <p class="glass-card__lede">Technologies and tools I would wanna work with :D (Tho i do have experience using Node.js, Docker, AWS, and python as of now).</p>
-            <div class="skills-wrapper">
-              <div class="skill-card skill-card--lang">
-                <h3 class="skill-card__title">
-                  <svg class="skill-card__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 4 2 9 6 14"/><polyline points="12 4 16 9 12 14"/></svg>
-                  Languages
-                </h3>
-                <div class="skill-card__items">
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><path d="M8 9c0 0 1-3 4-3s4 3 4 3c0 2-1 3-1 3s1 1 1 3c0 0-1 3-4 3s-4-3-4-3c0-2 1-3 1-3s-1-1-1-3z" stroke="currentColor" stroke-width="1.6" opacity="0.5"/><circle cx="12" cy="9" r="1.5" fill="currentColor" opacity="0.35"/><circle cx="12" cy="15" r="1.5" fill="currentColor" opacity="0.35"/></svg>Go</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><circle cx="12" cy="12" r="5.5" stroke="currentColor" stroke-width="1.6" opacity="0.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor" opacity="0.35"/></svg>Rust</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><path d="M12 2l-3 8l-7 1l5.5 5.5L6 22l6-4l6 4l-1.5-5.5L22 11l-7-1l-3-8z" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><circle cx="12" cy="6" r="1.5" fill="currentColor" opacity="0.35"/></svg>Python</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><line x1="9" y1="7" x2="9" y2="17" stroke="currentColor" stroke-width="1.8" opacity="0.5"/><line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="1.8" opacity="0.5"/><line x1="15" y1="7" x2="15" y2="17" stroke="currentColor" stroke-width="1.8" opacity="0.35"/></svg>TypeScript</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><line x1="12" y1="7" x2="12" y2="17" stroke="currentColor" stroke-width="1.8" opacity="0.5"/><circle cx="12" cy="12" r="2" fill="currentColor" opacity="0.2"/></svg>Java</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="8" rx="8" ry="3" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><path d="M4 8v7c0 1.66 3.58 3 8 3s8-1.34 8-3V8" stroke="currentColor" stroke-width="1.6" opacity="0.5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" stroke="currentColor" stroke-width="1.6" opacity="0.35"/></svg>SQL</span>
-                </div>
+        <ol class="project__grid" role="list">
+          <li class="project">
+            <article class="project__card">
+              <div class="project__frame">
+                <span class="project__stamp">TAPE 01</span>
+                <span class="project__glyph" aria-hidden="true">WTC</span>
               </div>
-              <div class="skill-card skill-card--infra">
-                <h3 class="skill-card__title">
-                  <svg class="skill-card__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="14" height="12" rx="2"/><line x1="5" y1="3" x2="5" y2="15" stroke-dasharray="2 1"/></svg>
-                  Infrastructure
-                </h3>
-                <div class="skill-card__items">
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.6" opacity="0.35"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.6" opacity="0.35"/><line x1="4.8" y1="4.8" x2="19.2" y2="19.2" stroke="currentColor" stroke-width="1.6" opacity="0.25"/><line x1="19.2" y1="4.8" x2="4.8" y2="19.2" stroke="currentColor" stroke-width="1.6" opacity="0.25"/></svg>Kubernetes</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" stroke="currentColor" stroke-width="1.6" opacity="0.5"/></svg>AWS</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><path d="M10 12c0 0 1-3 4-3s4 3 4 3c0 0-1 3-4 3s-4-3-4-3z" stroke="currentColor" stroke-width="1.6" opacity="0.5"/></svg>Docker</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><polygon points="12 2 22 7 22 17 12 22 2 17 2 7" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.6" opacity="0.25"/></svg>Terraform</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><path d="M4 17l6-6l-6-6" stroke="currentColor" stroke-width="1.8" opacity="0.5"/><line x1="12" y1="19" x2="20" y2="19" stroke="currentColor" stroke-width="1.8" opacity="0.4"/></svg>Linux</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><polyline points="7 9 10 12 7 15" stroke="currentColor" stroke-width="1.8" opacity="0.5"/><line x1="12" y1="15" x2="17" y2="15" stroke="currentColor" stroke-width="1.8" opacity="0.35"/></svg>GitHub Actions</span>
+              <div class="project__body">
+                <div class="project__meta">
+                  <h3 class="project__title">Winter Tape Club</h3>
+                  <span class="project__year">2026</span>
                 </div>
-              </div>
-              <div class="skill-card skill-card--fw">
-                <h3 class="skill-card__title">
-                  <svg class="skill-card__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L2 7l7 5l7-5L9 2z"/><path d="M2 12l7 5l7-5"/></svg>
-                  Frameworks
-                </h3>
-                <div class="skill-card__items">
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="8" ry="3" stroke="currentColor" stroke-width="1.6" opacity="0.3"/><ellipse cx="12" cy="12" rx="3.5" ry="9" stroke="currentColor" stroke-width="1.6" opacity="0.3"/><circle cx="12" cy="12" r="2" fill="currentColor" opacity="0.2"/></svg>React</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><polygon points="12 2 22 7 22 17 12 22 2 17 2 7" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><circle cx="12" cy="12" r="3" fill="currentColor" opacity="0.15"/></svg>Node.js</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8l10-12h-9l1-8z" stroke="currentColor" stroke-width="1.6" opacity="0.5"/></svg>FastAPI</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="7" rx="8" ry="3" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><path d="M4 7v9c0 1.66 3.58 3 8 3s8-1.34 8-3V7" stroke="currentColor" stroke-width="1.6" opacity="0.5"/><path d="M6 16c2 0 4-1 8-3" stroke="currentColor" stroke-width="1.6" opacity="0.3"/></svg>PostgreSQL</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><path d="M14 5l-8 6h5l-3 8l10-8h-5l1-6z" stroke="currentColor" stroke-width="1.6" opacity="0.5"/></svg>Redis</span>
-                  <span class="skill-badge"><svg class="skill-badge__icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6" opacity="0.4"/><path d="M7 14c2 0 3-2 5-2s3 2 5 2" stroke="currentColor" stroke-width="1.8" opacity="0.5"/><circle cx="9" cy="10" r="1" fill="currentColor" opacity="0.3"/><circle cx="15" cy="10" r="1" fill="currentColor" opacity="0.3"/></svg>Prometheus</span>
+                <p class="project__desc">
+                  An analog-inspired digital memory archive — camcorder HUD, dreamcore palette,
+                  fully accessible and built with zero dependencies.
+                </p>
+                <div class="project__tags">
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">Vanilla JS</span>
                 </div>
+                <a class="project__link" href="https://winter-tape-club-fiad2q9vq-reile.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  Live demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
               </div>
+            </article>
+          </li>
+
+          <li class="project">
+            <article class="project__card">
+              <div class="project__frame">
+                <span class="project__stamp">TAPE 02</span>
+                <span class="project__glyph" aria-hidden="true">SHOE</span>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <h3 class="project__title">Footwear Storefront</h3>
+                  <span class="project__year">2026</span>
+                </div>
+                <p class="project__desc">
+                  My first relevant project — a static storefront for a shoe shop.
+                  In development, with a backend planned next.
+                </p>
+                <div class="project__tags">
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">JavaScript</span>
+                </div>
+                <a class="project__link" href="https://e-commerce-website-blond-six.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  Live demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="project">
+            <article class="project__card">
+              <div class="project__frame">
+                <span class="project__stamp">TAPE 03</span>
+                <span class="project__glyph" aria-hidden="true">CEEN</span>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <h3 class="project__title">Canteen Ordering System</h3>
+                  <span class="project__year">In development</span>
+                </div>
+                <p class="project__desc">
+                  A group full-stack ordering system for our university canteen,
+                  still being finalized with the team.
+                </p>
+                <div class="project__tags">
+                  <span class="tag">PHP</span>
+                  <span class="tag">MySQL</span>
+                  <span class="tag">HTML/CSS</span>
+                </div>
+                <a class="project__link" href="https://github.com/Reile-jz/canteen-ordering-system" target="_blank" rel="noopener noreferrer">
+                  GitHub repo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="project">
+            <article class="project__card">
+              <div class="project__frame">
+                <span class="project__stamp">TAPE 04</span>
+                <span class="project__glyph" aria-hidden="true">SHOP</span>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <h3 class="project__title">Canteen Storefront Draft</h3>
+                  <span class="project__year">Frontend only</span>
+                </div>
+                <p class="project__desc">
+                  A static draft of one shop inside the canteen system — built to
+                  test the layout and flow before wiring it up.
+                </p>
+                <div class="project__tags">
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">Prototype</span>
+                </div>
+                <a class="project__link" href="https://shop2-eyk9magnw-reile.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  Live draft
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+          </li>
+        </ol>
+
+        <p class="projects__foot hand">— four so far. the rest are still on the bench.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SKILLS ═══════════════ -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-index">tools &amp; competencies</p>
+          <h2 class="section-title" id="skills-title">The <em>stack</em></h2>
+          <p class="section-lede">
+            What I actually use, grouped the way I think about it.
+          </p>
+        </header>
+
+        <div class="skills__grid">
+          <article class="skill">
+            <h3 class="skill__title">AI Agents &amp; Automation</h3>
+            <p class="skill__desc">
+              Orchestrating autonomous agents, local LLM gateways, and programmatic video pipelines.
+            </p>
+            <div class="skill__items">
+              <span class="tag">OpenCode</span>
+              <span class="tag">MCP Servers</span>
+              <span class="tag">Modular Skills</span>
+              <span class="tag">OmniRoute</span>
+              <span class="tag">FreeLLMAPI</span>
+              <span class="tag">Remotion</span>
+              <span class="tag">Three.js</span>
+              <span class="tag">Concat</span>
             </div>
-          </div>
+          </article>
+
+          <article class="skill">
+            <h3 class="skill__title">AI Research &amp; Context</h3>
+            <p class="skill__desc">
+              Structuring persistent memory and doing deep technical synthesis across tools.
+            </p>
+            <div class="skill__items">
+              <span class="tag">Graphify</span>
+              <span class="tag">Obsidian</span>
+              <span class="tag">Gemini</span>
+              <span class="tag">NotebookLM</span>
+              <span class="tag">ChatGPT</span>
+              <span class="tag">Prompt Engineering</span>
+            </div>
+          </article>
+
+          <article class="skill">
+            <h3 class="skill__title">Web &amp; Data Structures</h3>
+            <p class="skill__desc">
+              Responsive interfaces and relational schemas, from layout to query.
+            </p>
+            <div class="skill__items">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Java</span>
+              <span class="tag">Python</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Docker</span>
+              <span class="tag">AWS</span>
+            </div>
+          </article>
+
+          <article class="skill">
+            <h3 class="skill__title">Troubleshooting &amp; Docs</h3>
+            <p class="skill__desc">
+              Debugging registries and connections, then writing the SOP so it never happens twice.
+            </p>
+            <div class="skill__items">
+              <span class="tag">JSONC / JSON</span>
+              <span class="tag">cURL</span>
+              <span class="tag">mcp-remote</span>
+              <span class="tag">Port Debugging</span>
+              <span class="tag">Technical Writing</span>
+              <span class="tag">Process SOPs</span>
+            </div>
+          </article>
         </div>
-      </section>
 
-      <div class="glass-divider"></div>
-
-      <!-- ═══ CONTACT (05) ═══ -->
-      <section id="contact" class="section section--glass" data-reveal>
-        <div class="section__inner">
-          <div class="glass-card glass-card--contact">
-            <div class="glass-card__header glass-card__header--center">
-              <span class="glass-card__number">05</span>
-              <h2 class="glass-card__title">Reach</h2>
-            </div>
-            <p style="color: var(--color-text-muted); font-size: 0.8125rem; max-width: 48ch; margin: 0 auto var(--space-xl);">Want to work together, collaborate on something, or just say hi? Drop me a message — I'd love to hear from you.</p>
-            <div class="contact__actions">
-              <a href="mailto:dizonalfredfaisal@gmail.com" class="btn btn--primary">Send signal</a>
-            </div>
-            <div class="contact__social">
-              <a href="https://github.com/dizonalfredfaisal-boop" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span></a>
-              <a href="https://www.linkedin.com/in/alfred-dizon-021530418/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
-            </div>
-          </div>
+        <div class="credentials">
+          <h3 class="credentials__heading">Verified credentials</h3>
+          <ul class="credentials__list" role="list">
+            <li><span class="credentials__name">Prompt Engineering for Everyone</span><span class="credentials__issuer">IBM Developer Skills Network · Nov 2026</span></li>
+            <li><span class="credentials__name">Introduction to Generative AI</span><span class="credentials__issuer">Google Cloud Skills Boost</span></li>
+            <li><span class="credentials__name">EF SET English Certification</span><span class="credentials__issuer">C1 Advanced — C2 Reading &amp; Listening</span></li>
+            <li><span class="credentials__name">PRDV433: Enhancing Spreadsheets with Generative AI</span><span class="credentials__issuer">Saylor Academy · Nov 2026</span></li>
+            <li><span class="credentials__name">Typing Speed &amp; Accuracy</span><span class="credentials__issuer">55 WPM · 94% accuracy</span></li>
+          </ul>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer class="footer">
-      <p class="footer__text">&copy; 2026 Alfred Dizon · system online</p>
-    </footer>
-  </div>
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="section-head section-head--centre">
+          <p class="section-index">end of tape</p>
+          <h2 class="section-title" id="contact-title">Get in <em>touch</em></h2>
+          <p class="section-lede">
+            Want to collaborate, ask a question, or just say hi? The line is open.
+          </p>
+        </header>
+
+        <div class="contact__machine">
+          <a class="contact__mail" href="mailto:dizonalfredfaisal@gmail.com">
+            <span class="contact__mail-label">Send a signal</span>
+            <span class="contact__mail-value">dizonalfredfaisal@gmail.com</span>
+          </a>
+
+          <ul class="contact__links" role="list">
+            <li>
+              <a href="https://github.com/dizonalfredfaisal-boop" target="_blank" rel="noopener noreferrer">
+                GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/alfred-dizon-021530418/" target="_blank" rel="noopener noreferrer">
+                LinkedIn
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+639857567686">(+63) 985 756 7686</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-labelledby="footer-title">
+    <div class="wrap">
+      <div class="footer__reel" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <h2 class="footer__end" id="footer-title">End of tape.</h2>
+      <p class="footer__farewell hand">Still recording.</p>
+
+      <div class="footer__base">
+        <p>© <span id="year">2026</span> Alfred Faisal Dizon III · Quezon City, Metro Manila</p>
+        <p class="footer__base-note"><a href="#top">Back to top →</a></p>
+      </div>
+    </div>
+  </footer>
 
   <button class="to-top" id="to-top" aria-label="Scroll to top">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
   </button>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
