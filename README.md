@@ -25,8 +25,8 @@ Alternating rooms give the page a "walking through it" rhythm: lit room → dark
 |---|---|---|
 | Hero | — | Name, focus statement, current school |
 | About | you are here | First-year BSIT at QCU Main, goals and priorities |
-| Experience | the record | Independent AI automation, full-stack projects, process QA, education |
-| Work | found footage | Winter Tape Club, footwear storefront, canteen ordering system, storefront draft |
+| Experience | the record | Planova AI hackathon (2nd Runner-Up), independent AI automation, full-stack projects, process QA, education |
+| Work | found footage | Winter Tape Club (live demo), Terra Strides (files), C.O.S.T. canteen ordering (files), AI/ML project (coming soon) |
 | Stack | what's in the bag | AI agents, AI research/context, web & data structures, troubleshooting; credentials |
 | Reach | the way out | Email, GitHub, LinkedIn, phone |
 

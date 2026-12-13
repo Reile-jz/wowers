@@ -867,7 +867,8 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--ink);
 }
 .edu__detail { margin-top: 0.2rem; font-size: 0.92rem; color: var(--ink-soft); }
-.edu__award {
+/* award pill — shared by a timeline entry and an education card */
+.award {
   margin-top: 0.5rem;
   display: inline-block;
   padding: 0.18rem 0.5rem;
@@ -912,6 +913,13 @@ img { display: block; max-width: 100%; height: auto; }
 .project:hover .project__card {
   transform: rotate(0deg) translateY(-6px);
   box-shadow: var(--shadow-lg);
+}
+
+/* TAPE 04 — still in the can: dashed frame, no hover lift (it isn't a link) */
+.project--soon .project__frame { border-style: dashed; }
+.project--soon:hover .project__card {
+  transform: rotate(-0.6deg) translateY(1.6rem);
+  box-shadow: var(--shadow-sm);
 }
 
 /* each frame is a still pulled from the tape */
@@ -1051,6 +1059,10 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .project__link:hover::after { transform: scaleX(1); }
 .project__link:hover svg { transform: translate(2px, -2px); }
+
+/* the placeholder card: reads as a label, not a clickable link */
+.project__link--soon { color: var(--ink-mute); cursor: default; }
+.project__link--soon::after { display: none; }
 
 .projects__foot {
   margin-top: clamp(3.5rem, 8vw, 6rem);
