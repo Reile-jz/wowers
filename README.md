@@ -2,7 +2,7 @@
 
 A one-page resume/portfolio for Alfred Faisal Dizon III, built with plain HTML, CSS and JavaScript (no build step, no dependencies).
 
-**Theme: backrooms dreamcore.** Not the fluffy white dream — the other one. Mono-yellow wallpaper, damp patterned carpet, fluorescent tubes that never quite stop humming, camcorder grain, and the nostalgic-but-wrong feeling of a music video you half remember.
+**Theme: backrooms dreamcore.** 
 
 ## The visual system
 
