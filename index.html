@@ -201,6 +201,7 @@
             <ul class="timeline__list">
               <li>Configured OpenCode for autonomous multi-step execution using custom Model Context Protocol (MCP) servers, modular skills, Obsidian memory, and Graphify persistent context.</li>
               <li>Engineered programmatic video generation workflows combining Remotion (React), Three.js, and local AI gateway proxies (OmniRoute, FreeLLMAPI), resolving API and port routing issues.</li>
+              <li>Developing Sticknimation, an animation engine tailored for a free OpenCode and OmniRoute setup — using multi-agent orchestration (DeepSeek as main agent, custom-comboed OmniRoute models as subagents) to optimize quota usage.</li>
             </ul>
           </li>
 
@@ -255,125 +256,244 @@
           <p class="section-index">found footage</p>
           <h2 class="section-title" id="projects-title">Selected <em>work</em></h2>
           <p class="section-lede">
-            Four things I've built — one live, two with the source files open on GitHub,
-            and one still in the can.
+            Six tapes across three walls — turn left or right to look around Level 0,
+            or click any tape to drop deeper into the recovered file.
           </p>
         </header>
 
-        <ol class="project__grid" role="list">
-          <li class="project">
-            <article class="project__card">
-              <div class="project__frame">
-                <span class="project__stamp">TAPE 01</span>
-                <span class="project__glyph" aria-hidden="true">WTC</span>
-              </div>
-              <div class="project__body">
-                <div class="project__meta">
-                  <h3 class="project__title">Winter Tape Club</h3>
-                  <span class="project__year">2026</span>
-                </div>
-                <p class="project__desc">
-                  An analog-inspired digital memory archive — camcorder HUD, dreamcore palette,
-                  fully accessible and built with zero dependencies.
-                </p>
-                <div class="project__tags">
-                  <span class="tag">HTML</span>
-                  <span class="tag">CSS</span>
-                  <span class="tag">Vanilla JS</span>
-                </div>
-                <a class="project__link" href="https://winter-tape-club-fiad2q9vq-reile.vercel.app/" target="_blank" rel="noopener noreferrer">
-                  Live demo
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-              </div>
-            </article>
-          </li>
+        <div class="corridor" id="corridor">
+          <div class="corridor__hud">
+            <p class="corridor__wall-label" id="wall-label" aria-live="polite">WALL 01 / 03</p>
+            <p class="corridor__room-tag" id="wall-room">NORTH WALL · WEB ARCHIVES</p>
+          </div>
 
-          <li class="project">
-            <article class="project__card">
-              <div class="project__frame">
-                <span class="project__stamp">TAPE 02</span>
-                <span class="project__glyph" aria-hidden="true">TERRA</span>
-              </div>
-              <div class="project__body">
-                <div class="project__meta">
-                  <h3 class="project__title">Terra Strides</h3>
-                  <span class="project__year">2026</span>
-                </div>
-                <p class="project__desc">
-                  A footwear storefront with a working PHP + MySQL backend —
-                  product catalogue, cart, orders and an admin panel for stock.
-                </p>
-                <div class="project__tags">
-                  <span class="tag">PHP</span>
-                  <span class="tag">MySQL</span>
-                  <span class="tag">JavaScript</span>
-                </div>
-                <a class="project__link" href="https://github.com/Reile-jz/terra_strides-files" target="_blank" rel="noopener noreferrer">
-                  Files on GitHub
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-              </div>
-            </article>
-          </li>
+          <div class="corridor__controls">
+            <button class="corridor__arrow" id="wall-prev" type="button" aria-label="Turn left to previous wall">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <span>Turn left</span>
+            </button>
 
-          <li class="project">
-            <article class="project__card">
-              <div class="project__frame">
-                <span class="project__stamp">TAPE 03</span>
-                <span class="project__glyph" aria-hidden="true">COST</span>
-              </div>
-              <div class="project__body">
-                <div class="project__meta">
-                  <h3 class="project__title">C.O.S.T. · Canteen Ordering</h3>
-                  <span class="project__year">2026</span>
-                </div>
-                <p class="project__desc">
-                  A pre-ordering system for the QCU canteens — buyers browse stalls
-                  and place orders, sellers manage menus, orders and sales.
-                </p>
-                <div class="project__tags">
-                  <span class="tag">PHP</span>
-                  <span class="tag">MySQL</span>
-                  <span class="tag">HTML/CSS</span>
-                </div>
-                <a class="project__link" href="https://github.com/Reile-jz/canteen-ordering-system-files" target="_blank" rel="noopener noreferrer">
-                  Files on GitHub
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                </a>
-              </div>
-            </article>
-          </li>
+            <div class="wall-tabs" role="tablist" aria-label="Choose a wall">
+              <button class="wall-tab" id="wall-tab-0" type="button" role="tab" aria-selected="true" aria-controls="wall-0" data-wall-target="0">
+                <span class="wall-tab__num">01</span>
+                <span class="wall-tab__name">Web</span>
+              </button>
+              <button class="wall-tab" id="wall-tab-1" type="button" role="tab" aria-selected="false" aria-controls="wall-1" data-wall-target="1">
+                <span class="wall-tab__num">02</span>
+                <span class="wall-tab__name">Systems &amp; Engine</span>
+              </button>
+              <button class="wall-tab" id="wall-tab-2" type="button" role="tab" aria-selected="false" aria-controls="wall-2" data-wall-target="2">
+                <span class="wall-tab__num">03</span>
+                <span class="wall-tab__name">AI Automation</span>
+              </button>
+            </div>
 
-          <li class="project project--soon">
-            <article class="project__card">
-              <div class="project__frame">
-                <span class="project__stamp">TAPE 04</span>
-                <span class="project__glyph" aria-hidden="true">AI/ML</span>
-              </div>
-              <div class="project__body">
-                <div class="project__meta">
-                  <h3 class="project__title">AI/ML Project</h3>
-                  <span class="project__year">Coming soon</span>
-                </div>
-                <p class="project__desc">
-                  Next tape on the reel — model work, automation, and whatever comes
-                  out of the lab. Not recorded yet.
-                </p>
-                <div class="project__tags">
-                  <span class="tag">AI/ML</span>
-                  <span class="tag">Python</span>
-                  <span class="tag">In progress</span>
-                </div>
-                <span class="project__link project__link--soon">
-                  Coming soon
-                </span>
-              </div>
-            </article>
-          </li>
-        </ol>
+            <button class="corridor__arrow" id="wall-next" type="button" aria-label="Turn right to next wall">
+              <span>Turn right</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
 
-        <p class="projects__foot hand">— three so far. the fourth is still in the can.</p>
+          <div class="corridor__viewport" id="corridor-viewport">
+            <div class="corridor__stage" id="corridor-stage">
+
+              <!-- WALL 01 -->
+              <div class="wall" id="wall-0" role="tabpanel" aria-labelledby="wall-tab-0" data-wall-index="0" data-state="active">
+                <ol class="project__grid wall__grid" role="list">
+                  <li class="project">
+                    <article class="project__card" data-project-id="wtc" data-wall="0">
+                      <div class="project__frame">
+                        <span class="project__stamp">TAPE 01</span>
+                        <span class="project__availability">Live Demo</span>
+                        <span class="project__glyph" aria-hidden="true">WTC</span>
+                      </div>
+                      <div class="project__body">
+                        <div class="project__meta">
+                          <h3 class="project__title">Winter Tape Club</h3>
+                          <span class="project__year">2026</span>
+                        </div>
+                        <p class="project__desc">
+                          An analog-inspired digital memory archive — camcorder HUD, dreamcore palette,
+                          fully accessible and built with zero dependencies.
+                        </p>
+                        <div class="project__tags">
+                          <span class="tag">HTML</span>
+                          <span class="tag">CSS</span>
+                          <span class="tag">Vanilla JS</span>
+                        </div>
+                        <button class="project__link project__inspect" type="button" data-project-id="wtc">
+                          Open tape
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                        </button>
+                      </div>
+                    </article>
+                  </li>
+
+                  <li class="project">
+                    <article class="project__card" data-project-id="terra" data-wall="0">
+                      <div class="project__frame">
+                        <span class="project__stamp">TAPE 02</span>
+                        <span class="project__availability">GitHub</span>
+                        <span class="project__glyph" aria-hidden="true">TERRA</span>
+                      </div>
+                      <div class="project__body">
+                        <div class="project__meta">
+                          <h3 class="project__title">Terra Strides</h3>
+                          <span class="project__year">2026</span>
+                        </div>
+                        <p class="project__desc">
+                          A footwear storefront with a working PHP + MySQL backend —
+                          product catalogue, cart, orders and an admin panel for stock.
+                        </p>
+                        <div class="project__tags">
+                          <span class="tag">PHP</span>
+                          <span class="tag">MySQL</span>
+                          <span class="tag">JavaScript</span>
+                        </div>
+                        <button class="project__link project__inspect" type="button" data-project-id="terra">
+                          Open tape
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                        </button>
+                      </div>
+                    </article>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- WALL 02 -->
+              <div class="wall" id="wall-1" role="tabpanel" aria-labelledby="wall-tab-1" data-wall-index="1" data-state="next" aria-hidden="true" inert>
+                <ol class="project__grid wall__grid" role="list">
+                  <li class="project">
+                    <article class="project__card" data-project-id="cost" data-wall="1">
+                      <div class="project__frame">
+                        <span class="project__stamp">TAPE 03</span>
+                        <span class="project__availability">GitHub</span>
+                        <span class="project__glyph" aria-hidden="true">COST</span>
+                      </div>
+                      <div class="project__body">
+                        <div class="project__meta">
+                          <h3 class="project__title">C.O.S.T. · Canteen Ordering</h3>
+                          <span class="project__year">2026</span>
+                        </div>
+                        <p class="project__desc">
+                          A pre-ordering system for the QCU canteens — buyers browse stalls
+                          and place orders, sellers manage menus, orders and sales.
+                        </p>
+                        <div class="project__tags">
+                          <span class="tag">PHP</span>
+                          <span class="tag">MySQL</span>
+                          <span class="tag">HTML/CSS</span>
+                        </div>
+                        <button class="project__link project__inspect" type="button" data-project-id="cost">
+                          Open tape
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                        </button>
+                      </div>
+                    </article>
+                  </li>
+
+                  <li class="project project--soon">
+                    <article class="project__card" data-project-id="sticknimation" data-wall="1">
+                      <div class="project__frame">
+                        <span class="project__stamp">TAPE 04</span>
+                        <span class="project__availability">Ongoing</span>
+                        <span class="project__glyph" aria-hidden="true">STICK</span>
+                      </div>
+                      <div class="project__body">
+                        <div class="project__meta">
+                          <h3 class="project__title">Sticknimation · Animation Engine</h3>
+                          <span class="project__year">Ongoing</span>
+                        </div>
+                        <p class="project__desc">
+                          Ongoing animation engine built for my free OpenCode and OmniRoute
+                          setup — DeepSeek orchestrates custom-comboed subagents to conserve quotas.
+                        </p>
+                        <div class="project__tags">
+                          <span class="tag">OpenCode</span>
+                          <span class="tag">OmniRoute</span>
+                          <span class="tag">DeepSeek</span>
+                          <span class="tag">Multi-Agent</span>
+                        </div>
+                        <button class="project__link project__inspect" type="button" data-project-id="sticknimation">
+                          Inspect WIP log
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                        </button>
+                      </div>
+                    </article>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- WALL 03 -->
+              <div class="wall" id="wall-2" role="tabpanel" aria-labelledby="wall-tab-2" data-wall-index="2" data-state="prev" aria-hidden="true" inert>
+                <ol class="project__grid wall__grid" role="list">
+                  <li class="project">
+                    <article class="project__card" data-project-id="lead-qa-cli" data-wall="2">
+                      <div class="project__frame">
+                        <span class="project__stamp">TAPE 05</span>
+                        <span class="project__availability">GitHub</span>
+                        <span class="project__glyph" aria-hidden="true">CLI</span>
+                      </div>
+                      <div class="project__body">
+                        <div class="project__meta">
+                          <h3 class="project__title">lead-research-qa-cli</h3>
+                          <span class="project__year">2026</span>
+                        </div>
+                        <p class="project__desc">
+                          B2B e-commerce lead research CLI and dual-LLM QA benchmark comparing
+                          Gemini and Nemotron models with Pydantic validation.
+                        </p>
+                        <div class="project__tags">
+                          <span class="tag">Python</span>
+                          <span class="tag">Pydantic</span>
+                          <span class="tag">OmniRoute</span>
+                        </div>
+                        <button class="project__link project__inspect" type="button" data-project-id="lead-qa-cli">
+                          Open tape
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                        </button>
+                      </div>
+                    </article>
+                  </li>
+
+                  <li class="project">
+                    <article class="project__card" data-project-id="ops-triage-bot" data-wall="2">
+                      <div class="project__frame">
+                        <span class="project__stamp">TAPE 06</span>
+                        <span class="project__availability">GitHub</span>
+                        <span class="project__glyph" aria-hidden="true">BOT</span>
+                      </div>
+                      <div class="project__body">
+                        <div class="project__meta">
+                          <h3 class="project__title">ops-triage-bot</h3>
+                          <span class="project__year">2026</span>
+                        </div>
+                        <p class="project__desc">
+                          Async Discord ops and ticket-triage bot featuring slash commands,
+                          dual-LLM failover, interactive approvals and SQLite auditing.
+                        </p>
+                        <div class="project__tags">
+                          <span class="tag">Python</span>
+                          <span class="tag">Discord.py</span>
+                          <span class="tag">SQLite</span>
+                        </div>
+                        <button class="project__link project__inspect" type="button" data-project-id="ops-triage-bot">
+                          Open tape
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                        </button>
+                      </div>
+                    </article>
+                  </li>
+                </ol>
+              </div>
+
+            </div>
+          </div>
+
+          <p class="corridor__hint">Use ← / → or swipe to turn walls · click any tape to drop deeper</p>
+        </div>
+
+        <p class="projects__foot hand">— five shipped. sticknimation is still rolling.</p>
       </div>
     </section>
 
@@ -529,6 +649,62 @@
   <button class="to-top" id="to-top" aria-label="Scroll to top">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
   </button>
+
+  <!-- ═══════════════ DROP TRANSITION OVERLAY ═══════════════ -->
+  <div class="drop-veil" id="drop-veil" aria-hidden="true" hidden>
+    <div class="drop-veil__bar"></div>
+    <p class="drop-veil__label" id="drop-veil-label">FALLING TO SUB-LEVEL 01…</p>
+  </div>
+
+  <!-- ═══════════════ SUB-LEVEL PROJECT ROOM (MODAL) ═══════════════ -->
+  <div class="tape-modal" id="tape-modal" role="dialog" aria-modal="true" aria-labelledby="tape-modal-title" hidden>
+    <div class="tape-modal__backdrop" data-close-modal="true"></div>
+
+    <div class="tape-room" role="document">
+      <div class="tape-room__hud">
+        <div class="tape-room__hud-left">
+          <span class="rec rec--light"><span class="rec__dot"></span>SUB-LEVEL 01</span>
+          <span class="tape-room__stamp" id="tape-modal-stamp">TAPE 01</span>
+          <span class="tape-room__status" id="tape-modal-status">Live Demo</span>
+        </div>
+        <button class="tape-room__close" id="tape-modal-close" type="button" aria-label="Return to wall">
+          <span>↑ Return to wall</span>
+          <kbd>ESC</kbd>
+        </button>
+      </div>
+
+      <div class="tape-room__grid">
+        <div class="tape-room__visual">
+          <div class="tape-room__screen" id="tape-modal-screen"></div>
+          <dl class="tape-room__specs" id="tape-modal-specs"></dl>
+        </div>
+
+        <div class="tape-room__content">
+          <div class="tape-room__header">
+            <h2 class="tape-room__title" id="tape-modal-title"></h2>
+            <p class="tape-room__year" id="tape-modal-year"></p>
+          </div>
+
+          <p class="tape-room__summary" id="tape-modal-summary"></p>
+
+          <div class="tape-room__tags" id="tape-modal-tags"></div>
+
+          <div class="tape-room__details">
+            <h3 class="tape-room__subhead">Inside the tape</h3>
+            <ul class="tape-room__list" id="tape-modal-highlights"></ul>
+          </div>
+
+          <div class="tape-room__actions" id="tape-modal-actions"></div>
+        </div>
+      </div>
+
+      <div class="tape-room__nav">
+        <button class="tape-room__step" id="tape-modal-prev" type="button">← Previous tape</button>
+        <p class="tape-room__pos" id="tape-modal-pos">01 / 06</p>
+        <button class="tape-room__step" id="tape-modal-next" type="button">Next tape →</button>
+      </div>
+    </div>
+  </div>
 
   <script src="js/main.js" defer></script>
 </body>
