@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alfred Faisal Dizon III — first-year BSIT student at Quezon City University. AI automation, AI/ML, cybersecurity, cloud systems, and web development.">
+  <meta name="theme-color" content="#d9caa4">
+  <title>Alfred Faisal Dizon III · Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f5f2ec' stroke='%235d6972' stroke-width='1.2'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='14' font-weight='400' fill='%231b222a' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__mark" aria-label="AD — back to top">
+        <span class="nav__mark-dot" aria-hidden="true"></span>
+        <span class="nav__mark-text">AD</span>
+      </a>
+
+      <button class="nav__toggle" id="nav-toggle" type="button"
+              aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav__toggle-bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav__menu" id="nav-menu" aria-label="Sections">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#experience">Experience</a></li>
+          <li><a class="nav__link" href="#projects">Work</a></li>
+          <li><a class="nav__link" href="#skills">Stack</a></li>
+          <li><a class="nav__link" href="#contact">Reach</a></li>
+        </ul>
+      </nav>
+
+      <p class="nav__status" aria-live="polite">
+        <span class="nav__status-label">VHS</span>
+        <span class="nav__status-dot" aria-hidden="true"></span>
+        <span class="nav__status-value" id="tape-counter">00:00:00</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <div class="hero__veil"></div>
+      </div>
+
+      <div class="vhs-track" aria-hidden="true"></div>
+
+      <div class="hero__viewfinder" aria-hidden="true">
+        <span class="vf__corner vf__corner--tl"></span>
+        <span class="vf__corner vf__corner--tr"></span>
+        <span class="vf__corner vf__corner--bl"></span>
+        <span class="vf__corner vf__corner--br"></span>
+        <span class="vf__centre vf__centre--h"></span>
+        <span class="vf__centre vf__centre--v"></span>
+
+        <div class="vf__hud vf__hud--tl">
+          <span class="rec"><span class="rec__dot"></span>REC</span>
+        </div>
+        <div class="vf__hud vf__hud--tr">
+          <span class="tape-label">LEVEL 0 · SP</span>
+        </div>
+        <div class="vf__hud vf__hud--bl">
+          <span class="timestamp" id="hero-timestamp">00:00:00</span>
+        </div>
+        <div class="vf__hud vf__hud--br">
+          <span class="battery"><span class="battery__level"></span></span>
+        </div>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__kicker">
+          <span class="hero__kicker-line" aria-hidden="true"></span>
+          First-year BSIT · QCU Main
+        </p>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__title-line">Alfred Faisal</span>
+          <span class="hero__title-line hero__title-line--offset">Dizon III</span>
+        </h1>
+
+        <p class="hero__lede">
+          Aiming for AI automation, machine learning,
+          <em>cybersecurity &amp; cloud systems.</em>
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn" href="#projects">
+            <span>View work</span>
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <p class="hero__meta">
+            <span>Quezon City, Metro Manila</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="hero__notes" aria-hidden="true">
+        <span class="hand hero__note hero__note--1">the hum never stops</span>
+        <span class="hand hero__note hero__note--2">we've been here before</span>
+        <span class="hand hero__note hero__note--3">rewind →</span>
+      </div>
+
+      <a class="hero__scroll" href="#about" aria-label="Scroll to about">
+        <span class="hero__scroll-text">scroll</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-index">you are here</p>
+          <h2 class="section-title" id="about-title">About <em>me</em></h2>
+          <p class="section-lede">
+            A first-year student from Quezon City, mostly curious about how far
+            automation and AI can be pushed before they break.
+          </p>
+        </header>
+
+        <div class="about__body">
+          <div class="about__prose">
+            <p>
+              I'm a first-year <strong>BSIT student at Quezon City University (Main Branch)</strong>,
+              currently aiming for <strong>AI automation, AI/ML, cybersecurity and cloud systems</strong>.
+              My second priority is <strong>web development and data structures</strong> — the
+              foundation I keep coming back to.
+            </p>
+            <p>
+              Most of what I know comes from hands-on tinkering: configuring autonomous agents,
+              running local LLM proxies, and keeping a persistent memory tree of everything I
+              learn. Outside of code, I'm usually testing self-hosted AI and writing small
+              Python scripts to make repetitive work disappear.
+            </p>
+          </div>
+
+          <aside class="about__card" aria-label="Current focus">
+            <span class="tape-strip" aria-hidden="true"></span>
+            <p class="about__card-label">Currently</p>
+            <dl class="specs">
+              <div><dt>Studying</dt><dd>BSIT, QCU Main</dd></div>
+              <div><dt>Primary</dt><dd>AI · Automation · Cloud</dd></div>
+              <div><dt>Secondary</dt><dd>Web · Data Structures</dd></div>
+              <div><dt>Based in</dt><dd>Quezon City</dd></div>
+            </dl>
+            <p class="hand about__card-note">open to learning anything twice</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ EXPERIENCE ═══════════════ -->
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-index">the record</p>
+          <h2 class="section-title" id="experience-title">Experience &amp; <em>Education</em></h2>
+          <p class="section-lede">
+            A hackathon result, independent projects, a process role, and the schools that got me here.
+          </p>
+        </header>
+
+        <ol class="timeline" role="list">
+          <li class="timeline__item">
+            <div class="timeline__head">
+              <h3 class="timeline__title">Pitching Assistance, Feature Architect &amp; Quality Assurance</h3>
+              <span class="timeline__date">Dec 2026</span>
+            </div>
+            <p class="timeline__org">Planova AI · CCS Summit Hackathon 2026 (QCU)</p>
+            <p class="award">Award · 2nd Runner-Up</p>
+            <ul class="timeline__list">
+              <li>Helped design core features and QA workflows for Planova AI, an installable Progressive Web App built with React, TypeScript, Tailwind CSS, the Google Gemini API and Firebase.</li>
+              <li>Shaped the product around adaptive academic workload scheduling, a local computer-vision Focus Guard (TensorFlow.js and MediaPipe), and a consent-based QCU Guidance wellness dashboard.</li>
+              <li>Helped in drafting the technical proposal, then presented and contributed in defending it live in the final pitch and Q&amp;A with the judging panel.</li>
+            </ul>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__head">
+              <h3 class="timeline__title">Independent AI Automation &amp; Video Pipeline Developer</h3>
+              <span class="timeline__date">2026</span>
+            </div>
+            <p class="timeline__org">Independent Project</p>
+            <ul class="timeline__list">
+              <li>Configured OpenCode for autonomous multi-step execution using custom Model Context Protocol (MCP) servers, modular skills, Obsidian memory, and Graphify persistent context.</li>
+              <li>Engineered programmatic video generation workflows combining Remotion (React), Three.js, and local AI gateway proxies (OmniRoute, FreeLLMAPI), resolving API and port routing issues.</li>
+            </ul>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__head">
+              <h3 class="timeline__title">Full-Stack Web Developer</h3>
+              <span class="timeline__date">2026 — Present</span>
+            </div>
+            <p class="timeline__org">C.O.S.T. &amp; Terra Strides · Web Apps</p>
+            <ul class="timeline__list">
+              <li>Built C.O.S.T. (Canteen Ordering System), a PHP and MySQL pre-ordering platform for the university canteens, with buyer and seller roles, carts, e-receipts and sales tracking.</li>
+              <li>Built and deployed Winter Tape Club, an analog-inspired digital memory archive, and Terra Strides, a PHP and MySQL footwear storefront with an admin panel.</li>
+            </ul>
+          </li>
+
+          <li class="timeline__item">
+            <div class="timeline__head">
+              <h3 class="timeline__title">Process QA &amp; Data Documentation</h3>
+              <span class="timeline__date">2025 — 2026</span>
+            </div>
+            <p class="timeline__org">VIQ Solutions &amp; Academic Research</p>
+            <ul class="timeline__list">
+              <li>Evaluated complex media and enforced strict formatting guidelines (Style GE), building strong SOP creation and process adherence.</li>
+              <li>Structured and validated complex datasets into spreadsheets with zero tolerance for misformatted entries.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="edu">
+          <h3 class="edu__heading">Education</h3>
+          <div class="edu__grid">
+            <article class="edu__item">
+              <p class="edu__date">2026 — Present</p>
+              <h4 class="edu__school">Quezon City University</h4>
+              <p class="edu__detail">Main Branch · BS Information Technology (BSIT)</p>
+            </article>
+            <article class="edu__item">
+              <p class="edu__date">2024 — 2026</p>
+              <h4 class="edu__school">STI College Novaliches</h4>
+              <p class="edu__detail">Senior High School · STEM</p>
+              <p class="award">Award · Best ILS Expo Product</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PROJECTS ═══════════════ -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-index">found footage</p>
+          <h2 class="section-title" id="projects-title">Selected <em>work</em></h2>
+          <p class="section-lede">
+            Four things I've built — one live, two with the source files open on GitHub,
+            and one still in the can.
+          </p>
+        </header>
+
+        <ol class="project__grid" role="list">
+          <li class="project">
+            <article class="project__card">
+              <div class="project__frame">
+                <span class="project__stamp">TAPE 01</span>
+                <span class="project__glyph" aria-hidden="true">WTC</span>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <h3 class="project__title">Winter Tape Club</h3>
+                  <span class="project__year">2026</span>
+                </div>
+                <p class="project__desc">
+                  An analog-inspired digital memory archive — camcorder HUD, dreamcore palette,
+                  fully accessible and built with zero dependencies.
+                </p>
+                <div class="project__tags">
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">Vanilla JS</span>
+                </div>
+                <a class="project__link" href="https://winter-tape-club-fiad2q9vq-reile.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  Live demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="project">
+            <article class="project__card">
+              <div class="project__frame">
+                <span class="project__stamp">TAPE 02</span>
+                <span class="project__glyph" aria-hidden="true">TERRA</span>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <h3 class="project__title">Terra Strides</h3>
+                  <span class="project__year">2026</span>
+                </div>
+                <p class="project__desc">
+                  A footwear storefront with a working PHP + MySQL backend —
+                  product catalogue, cart, orders and an admin panel for stock.
+                </p>
+                <div class="project__tags">
+                  <span class="tag">PHP</span>
+                  <span class="tag">MySQL</span>
+                  <span class="tag">JavaScript</span>
+                </div>
+                <a class="project__link" href="https://github.com/Reile-jz/terra_strides-files" target="_blank" rel="noopener noreferrer">
+                  Files on GitHub
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="project">
+            <article class="project__card">
+              <div class="project__frame">
+                <span class="project__stamp">TAPE 03</span>
+                <span class="project__glyph" aria-hidden="true">COST</span>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <h3 class="project__title">C.O.S.T. · Canteen Ordering</h3>
+                  <span class="project__year">2026</span>
+                </div>
+                <p class="project__desc">
+                  A pre-ordering system for the QCU canteens — buyers browse stalls
+                  and place orders, sellers manage menus, orders and sales.
+                </p>
+                <div class="project__tags">
+                  <span class="tag">PHP</span>
+                  <span class="tag">MySQL</span>
+                  <span class="tag">HTML/CSS</span>
+                </div>
+                <a class="project__link" href="https://github.com/Reile-jz/canteen-ordering-system-files" target="_blank" rel="noopener noreferrer">
+                  Files on GitHub
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="project project--soon">
+            <article class="project__card">
+              <div class="project__frame">
+                <span class="project__stamp">TAPE 04</span>
+                <span class="project__glyph" aria-hidden="true">AI/ML</span>
+              </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <h3 class="project__title">AI/ML Project</h3>
+                  <span class="project__year">Coming soon</span>
+                </div>
+                <p class="project__desc">
+                  Next tape on the reel — model work, automation, and whatever comes
+                  out of the lab. Not recorded yet.
+                </p>
+                <div class="project__tags">
+                  <span class="tag">AI/ML</span>
+                  <span class="tag">Python</span>
+                  <span class="tag">In progress</span>
+                </div>
+                <span class="project__link project__link--soon">
+                  Coming soon
+                </span>
+              </div>
+            </article>
+          </li>
+        </ol>
+
+        <p class="projects__foot hand">— three so far. the fourth is still in the can.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SKILLS ═══════════════ -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-index">what's in the bag</p>
+          <h2 class="section-title" id="skills-title">The <em>stack</em></h2>
+          <p class="section-lede">
+            What I actually use, grouped the way I think about it.
+          </p>
+        </header>
+
+        <div class="skills__grid">
+          <article class="skill">
+            <h3 class="skill__title">AI Agents &amp; Automation</h3>
+            <p class="skill__desc">
+              Orchestrating autonomous agents, local LLM gateways, and programmatic video pipelines.
+            </p>
+            <div class="skill__items">
+              <span class="tag">OpenCode</span>
+              <span class="tag">MCP Servers</span>
+              <span class="tag">Modular Skills</span>
+              <span class="tag">OmniRoute</span>
+              <span class="tag">FreeLLMAPI</span>
+              <span class="tag">Remotion</span>
+              <span class="tag">Three.js</span>
+              <span class="tag">Concat</span>
+            </div>
+          </article>
+
+          <article class="skill">
+            <h3 class="skill__title">AI Research &amp; Context</h3>
+            <p class="skill__desc">
+              Structuring persistent memory and doing deep technical synthesis across tools.
+            </p>
+            <div class="skill__items">
+              <span class="tag">Graphify</span>
+              <span class="tag">Obsidian</span>
+              <span class="tag">Gemini</span>
+              <span class="tag">NotebookLM</span>
+              <span class="tag">ChatGPT</span>
+              <span class="tag">Prompt Engineering</span>
+            </div>
+          </article>
+
+          <article class="skill">
+            <h3 class="skill__title">Web &amp; Data Structures</h3>
+            <p class="skill__desc">
+              Responsive interfaces and relational schemas, from layout to query.
+            </p>
+            <div class="skill__items">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Java</span>
+              <span class="tag">Python</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Docker</span>
+              <span class="tag">AWS</span>
+            </div>
+          </article>
+
+          <article class="skill">
+            <h3 class="skill__title">Troubleshooting &amp; Docs</h3>
+            <p class="skill__desc">
+              Debugging registries and connections, then writing the SOP so it never happens twice.
+            </p>
+            <div class="skill__items">
+              <span class="tag">JSONC / JSON</span>
+              <span class="tag">cURL</span>
+              <span class="tag">mcp-remote</span>
+              <span class="tag">Port Debugging</span>
+              <span class="tag">Technical Writing</span>
+              <span class="tag">Process SOPs</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="credentials">
+          <h3 class="credentials__heading">Verified credentials</h3>
+          <ul class="credentials__list" role="list">
+            <li><span class="credentials__name">Prompt Engineering for Everyone</span><span class="credentials__issuer">IBM Developer Skills Network · Nov 2026</span></li>
+            <li><span class="credentials__name">Introduction to Generative AI</span><span class="credentials__issuer">Google Cloud Skills Boost</span></li>
+            <li><span class="credentials__name">EF SET English Certification</span><span class="credentials__issuer">C1 Advanced — C2 Reading &amp; Listening</span></li>
+            <li><span class="credentials__name">PRDV433: Enhancing Spreadsheets with Generative AI</span><span class="credentials__issuer">Saylor Academy · Nov 2026</span></li>
+            <li><span class="credentials__name">Typing Speed &amp; Accuracy</span><span class="credentials__issuer">55 WPM · 94% accuracy</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="section-head section-head--centre">
+          <p class="section-index">the way out</p>
+          <h2 class="section-title" id="contact-title">Get in <em>touch</em></h2>
+          <p class="section-lede">
+            Want to collaborate, ask a question, or just say hi? The line is open.
+          </p>
+        </header>
+
+        <p class="exit-sign" aria-hidden="true">EXIT</p>
+
+        <div class="contact__machine">
+          <a class="contact__mail" href="mailto:dizonalfredfaisal@gmail.com">
+            <span class="contact__mail-label">Send a signal</span>
+            <span class="contact__mail-value">dizonalfredfaisal@gmail.com</span>
+          </a>
+
+          <ul class="contact__links" role="list">
+            <li>
+              <a href="https://github.com/Reile-jz" target="_blank" rel="noopener noreferrer">
+                GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/alfred-dizon-021530418/" target="_blank" rel="noopener noreferrer">
+                LinkedIn
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+639857567686">(+63) 985 756 7686</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-labelledby="footer-title">
+    <div class="wrap">
+      <div class="footer__reel" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <h2 class="footer__end" id="footer-title">End of tape.</h2>
+      <p class="footer__farewell hand">See you in the next loop.</p>
+
+      <div class="footer__base">
+        <p>© <span id="year">2026</span> Alfred Faisal Dizon III · Quezon City, Metro Manila</p>
+        <p class="footer__base-note"><a href="#top">Back to top →</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" aria-label="Scroll to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

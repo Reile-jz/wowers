@@ -1,0 +1,102 @@
+/* ==========================================================================
+   ALFRED FAISAL DIZON III · RESUME
+   Theme: BACKROOMS DREAMCORE — mono-yellow wallpaper, damp carpet, fluorescent
+   hum, camcorder grain. Dreamy and nostalgic (Ditto-era), but liminal.
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* ── palette ── */
+  /* the walls — mono-yellow wallpaper, lit by old fluorescent tubes */
+  --wall:        #d9caa4;
+  --wall-2:      #cfbe96;
+  --wall-3:      #c2b088;
+  --panel:       #e3d8bb;   /* a sheet of paper pinned to the wall */
+  --panel-2:     #d8cbab;
+
+  /* the floor — damp patterned carpet */
+  --carpet:      #4a4033;
+  --carpet-2:    #3b3326;
+  --carpet-3:    #2f281d;
+
+  /* the dark rooms */
+  --void:        #15120c;
+  --void-2:      #0c0a06;
+
+  /* type */
+  --cream:       #eddfc0;
+  --ink:         #241d14;
+  --ink-soft:    #3f3629;
+  --ink-mute:    #544938;
+
+  /* rules */
+  --line:        rgba(36, 29, 20, 0.18);
+  --line-strong: rgba(36, 29, 20, 0.34);
+  --line-light:  rgba(237, 223, 192, 0.16);
+  --line-glow:   rgba(237, 223, 192, 0.30);
+
+  /* the only saturated colour in the building: exit signs */
+  --accent:      #b0432c;
+  --accent-deep: #8c3120;
+
+  /* light */
+  --glow:        #f7eecb;
+  --glow-soft:   rgba(247, 238, 203, 0.35);
+
+  /* textures */
+  --wallpaper: repeating-linear-gradient(
+    90deg,
+    transparent 0 26px,
+    rgba(36, 29, 20, 0.055) 26px 27px,
+    transparent 27px 31px
+  );
+  --carpet-tex: repeating-linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.055) 0 2px,
+    transparent 2px 5px
+  );
+
+  /* semantic aliases kept for legacy selectors */
+  --paper: var(--wall);
+  --paper-warm: var(--wall-2);
+  --paper-deep: var(--wall-3);
+  --ice: var(--wall);
+  --ice-deep: var(--wall-3);
+  --sky: #9a8a63;
+  --lavender: #8d7f63;
+  --silver: #7d7156;
+  --navy: var(--void);
+  --navy-soft: var(--carpet-3);
+
+  --color-bg: var(--wall);
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-mute);
+  --color-border: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-glow: rgba(176, 67, 44, 0.18);
+
+  /* type */
+  --serif: "Cormorant Garamond", "Iowan Old Style", "Times New Roman", serif;
+  --sans:  "DM Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --hand:  "Nothing You Could Do", "Segoe Script", cursive;
+  --mono:  ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+  --font-display: var(--serif);
+  --font-body: var(--sans);
+  --font-mono: var(--mono);
+
+  /* rhythm */
+  --wrap: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-y: clamp(5rem, 11vw, 10rem);
+
+  /* depth */
+  --shadow-sm: 0 1px 2px rgba(20, 16, 10, 0.14), 0 6px 18px -8px rgba(20, 16, 10, 0.38);
+  --shadow-md: 0 2px 4px rgba(20, 16, 10, 0.16), 0 18px 40px -18px rgba(20, 16, 10, 0.48);
+  --shadow-lg: 0 4px 10px rgba(20, 16, 10, 0.2), 0 40px 70px -30px rgba(20, 16, 10, 0.6);
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 250ms;
+  --duration-normal: 450ms;
+  --duration-slow: 700ms;
+}
