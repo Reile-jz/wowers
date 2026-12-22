@@ -188,21 +188,25 @@
       wall: 1,
       stamp: 'TAPE 04',
       glyph: 'STICK',
-      title: 'Sticknimation · Animation Engine',
-      year: 'Ongoing',
-      status: 'In Development',
-      role: 'Solo Builder · Automation',
-      entry: 'OpenCode · OmniRoute',
+      title: 'Sticknimation',
+      year: '2026',
+      status: 'Public Showcase',
+      role: 'Autonomous 2D Stick-Figure Animation Pipeline',
+      entry: 'SVG + CSS + GSAP · Python · Node.js · FFmpeg',
       image: null,
-      summary: 'An ongoing animation engine built to accompany my free OpenCode and OmniRoute setup — using multi-agent orchestration and tooling so quotas do not burn out quickly.',
-      tags: ['OpenCode', 'OmniRoute', 'DeepSeek', 'Multi-Agent'],
+      video: 'assets/sticknimation-demo.mp4',
+      videoLabel: 'DEMO REEL: "NIGHT COUNTER" (22.3s · Clipster Lane · 9:16 Loop)',
+      videoAriaLabel: 'Sticknimation Night Counter 22-second vertical demo',
+      summary: 'AI-orchestrated 2D animation studio producing deterministic 1080×1920 @ 30 fps vertical shorts — authored on an 8 GB RAM laptop with headless encoding, dual-model orchestration (invoke-worker.ps1), a 22-check Python geometry/token audit, hyperframes lint/check, and EBU R128 loudness gating (−14.0 ± 0.5 LUFS, TP ≤ −1.0 dBTP) plus mandatory human eye-checks.',
+      tags: ['SVG + CSS + GSAP', 'Python', 'Node.js', 'FFmpeg', 'PowerShell'],
       highlights: [
-        'DeepSeek runs as the main orchestrating agent, delegating smaller manual tasks to custom-comboed OmniRoute subagents.',
-        'Designed to stretch free-tier LLM quotas across multi-step animation and templating runs.',
-        'Supports affiliate and hybrid UI-overlay video templates with an upgraded 2D stickman rig (persistent eyebrows) and a dark-grid 2-part UI callout overlay kit.',
-        'Repository upload coming soon — still in active development.'
+        'Autonomous 2D Stick-Figure Animation Pipeline · Public Showcase.',
+        'Includes 3 canonical workflows (clipster, story, affiliate) and clamped 2-bone IK rig specs.',
+        'Engineering post-mortems: v2.2 brow-gap fix, SSIM 1.000000 seam-glow bridge, worker tuning 387 s → 284 s.',
+        'MIT code/docs and 109 CC0 1.0 SFX.',
+        'DEMO REEL: "NIGHT COUNTER" (22.3s · Clipster Lane · 9:16 Loop).'
       ],
-      githubUrl: null, // swap in GitHub URL once uploaded
+      githubUrl: 'https://github.com/Reile-jz/sticknimation-showcase',
       demoUrl: null
     },
     {
@@ -402,10 +406,27 @@
     return row;
   }
 
+  function resetVideoPlayer() {
+    if (!modalScreen) { return; }
+    var video = modalScreen.querySelector('video');
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+      video.removeAttribute('src');
+      video.load();
+    }
+    modalScreen.classList.remove('is-video-mode');
+    var logView = modalScreen.querySelector('.tape-room__screen-log');
+    var videoView = modalScreen.querySelector('.tape-room__screen-video');
+    if (logView) { logView.hidden = false; }
+    if (videoView) { videoView.hidden = true; }
+  }
+
   function renderProject(index) {
     var project = PROJECTS[index];
     if (!project) { return; }
 
+    resetVideoPlayer();
     activeProjectIndex = index;
 
     if (modalStamp) { modalStamp.textContent = project.stamp; }
@@ -417,7 +438,95 @@
 
     if (modalScreen) {
       modalScreen.innerHTML = '';
-      if (project.image) {
+
+      if (project.video) {
+        var logView = document.createElement('div');
+        logView.className = 'tape-room__screen-log';
+
+        var logGlyph = document.createElement('span');
+        logGlyph.className = 'tape-room__glyph';
+        logGlyph.setAttribute('aria-hidden', 'true');
+        logGlyph.textContent = project.glyph;
+        logView.appendChild(logGlyph);
+
+        if (project.videoLabel) {
+          var caption = document.createElement('p');
+          caption.className = 'tape-room__screen-caption';
+          caption.textContent = project.videoLabel;
+          logView.appendChild(caption);
+        }
+
+        var controls = document.createElement('div');
+        controls.className = 'tape-room__screen-controls';
+
+        if (project.githubUrl) {
+          var repoBtn = document.createElement('a');
+          repoBtn.className = 'tape-room__screen-btn';
+          repoBtn.href = project.githubUrl;
+          repoBtn.target = '_blank';
+          repoBtn.rel = 'noopener noreferrer';
+          repoBtn.textContent = 'VIEW REPO';
+          controls.appendChild(repoBtn);
+        }
+
+        var playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'tape-room__screen-btn tape-room__screen-btn--primary';
+        playBtn.textContent = 'PLAY DEMO (22s)';
+        controls.appendChild(playBtn);
+
+        logView.appendChild(controls);
+        modalScreen.appendChild(logView);
+
+        var videoView = document.createElement('div');
+        videoView.className = 'tape-room__screen-video';
+        videoView.hidden = true;
+
+        var videoBar = document.createElement('div');
+        videoBar.className = 'tape-room__video-bar';
+
+        var backBtn = document.createElement('button');
+        backBtn.type = 'button';
+        backBtn.className = 'tape-room__back-btn';
+        backBtn.textContent = '← BACK TO LOG';
+        videoBar.appendChild(backBtn);
+
+        if (project.videoLabel) {
+          var videoCap = document.createElement('span');
+          videoCap.className = 'tape-room__video-caption';
+          videoCap.textContent = project.videoLabel;
+          videoBar.appendChild(videoCap);
+        }
+
+        videoView.appendChild(videoBar);
+
+        var videoEl = document.createElement('video');
+        videoEl.controls = true;
+        videoEl.loop = true;
+        videoEl.playsInline = true;
+        videoEl.setAttribute('playsinline', '');
+        videoEl.preload = 'none';
+        videoEl.setAttribute('aria-label', project.videoAriaLabel || (project.title + ' demo video'));
+        videoView.appendChild(videoEl);
+
+        modalScreen.appendChild(videoView);
+
+        playBtn.addEventListener('click', function () {
+          if (!videoEl.getAttribute('src')) {
+            videoEl.setAttribute('src', project.video);
+          }
+          logView.hidden = true;
+          videoView.hidden = false;
+          modalScreen.classList.add('is-video-mode');
+          videoEl.play().catch(function () {});
+          backBtn.focus();
+        });
+
+        backBtn.addEventListener('click', function () {
+          resetVideoPlayer();
+          playBtn.focus();
+        });
+      } else if (project.image) {
         var img = document.createElement('img');
         img.src = project.image;
         img.alt = project.title + ' preview';
@@ -429,6 +538,7 @@
         glyph.textContent = project.glyph;
         modalScreen.appendChild(glyph);
       }
+
       var screenHud = document.createElement('span');
       screenHud.className = 'tape-room__screen-hud';
       screenHud.textContent = 'SP · ' + project.stamp + ' · PLAY';
@@ -558,6 +668,7 @@
   function closeModal() {
     if (!modal || modal.hidden || isTransitioning) { return; }
 
+    resetVideoPlayer();
     var activeProject = PROJECTS[activeProjectIndex];
     modal.classList.remove('is-open');
 
@@ -581,6 +692,7 @@
 
   function stepModal(delta) {
     if (activeProjectIndex === -1) { return; }
+    resetVideoPlayer();
     var nextIndex = (activeProjectIndex + delta + PROJECTS.length) % PROJECTS.length;
     if (modalScreen && !prefersReducedMotion()) {
       modalScreen.classList.add('is-scrubbing');
@@ -628,9 +740,11 @@
         e.preventDefault();
         stepModal(1);
       } else if (e.key === 'Tab') {
-        var focusable = modal.querySelectorAll(
-          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-        );
+        var focusable = Array.prototype.slice.call(
+          modal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) {
+          return !el.closest('[hidden]');
+        });
         if (!focusable.length) { return; }
         var first = focusable[0];
         var last = focusable[focusable.length - 1];
