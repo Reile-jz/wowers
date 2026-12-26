@@ -2,7 +2,7 @@
 
 A one-page resume/portfolio for Alfred Faisal Dizon III, built with plain HTML, CSS and JavaScript (no build step, no dependencies).
 
-**Theme: backrooms dreamcore.** 
+**Theme: backrooms dreamcore inspired from my Winter-Tape-Club website** 
 
 ## The visual system
 
